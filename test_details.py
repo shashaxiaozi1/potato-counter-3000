@@ -51,3 +51,15 @@ class Validation(TestCase):
             self.assertTrue(data['items'][0]['status'])
             self.assertNotIn('ratio',data['items'][0])
 
+    def test_busy_and_closed_dates(self):
+        with TemporaryDirectory() as td:
+            collect(datetime(2027,1,4,20,tzinfo=JST),Path(td),body,lambda _:None)
+            r=json.loads((Path(td)/'feed.json').read_text())
+            self.assertEqual(r['checks'],['2027-01-04'])
+            self.assertEqual(len(r['closed']),6)
+    def test_even_rare_publications_on_closed_dates_retained(self):
+        with TemporaryDirectory() as td:
+            collect(datetime(2026,12,29,20,tzinfo=JST),Path(td),lambda d:body(d,filing()),lambda _:None)
+            r=json.loads((Path(td)/'feed.json').read_text())
+            self.assertEqual(len(r['items']),1)
+            self.assertFalse(r['closed'])

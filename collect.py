@@ -110,11 +110,16 @@ def save(path,obj):
     tmp.write_text(blob,encoding='utf8')
     tmp.replace(path)
 
-def build_feed(root,end,records,checks):
+def expected_closed(d):
+    # Japanese government offices close from Dec 29 through Jan 3.
+    # Still query each day. Keep other zero-volume weekdays under review.
+    return d.weekday()>=5 or (d.month==12 and d.day>=29) or (d.month==1 and d.day<=3)
+
+def build_feed(root,end,records):
     watched={}
     first=BEGIN
     bydate={r['date']:r for r in records}
-    notes=[]
+    notes=[]; closed=[]
     while first<=end:
         ds=first.isoformat()
         row=bydate.get(ds)
@@ -128,7 +133,8 @@ def build_feed(root,end,records,checks):
         for item in row['visibilityChecks']:
             for target in (item.get('id'),item.get('parent')):
                 if target in watched:watched[target].update(status=item['status'])
-        if first.weekday()<5 and row['documentCount']==0:notes.append(ds)
+        if row['documentCount']==0:
+            (closed if expected_closed(first) else notes).append(ds)
         first+=STEP
     old=root/'feed.json'
     if old.exists():
@@ -139,7 +145,7 @@ def build_feed(root,end,records,checks):
                 watched[num]['status']='recheck_removed'
     return {'schema':1,'from':BEGIN.isoformat(),'through':end.isoformat(),'source':SOURCE,
         'attribution':LABEL,'items':sorted(watched.values(),key=lambda x:(x['date'],x.get('submitted') or '',x['docID'])),
-        'checks':notes}
+        'checks':notes,'closed':closed}
 
 def collect(now,root,request=fetch,pause=time.sleep,details=None):
     end=now.date() if now.hour>=18 else now.date()-STEP
@@ -162,15 +168,29 @@ def collect(now,root,request=fetch,pause=time.sleep,details=None):
             if details:
                 pause(1.1)
                 item.update(details(item))
-        if d.weekday()<5 and row['documentCount']==0:
+        if not expected_closed(d) and row['documentCount']==0:
             alerts.append('Check holiday or empty filing day '+d.isoformat())
+        row['expectedClosed']=expected_closed(d)
         records.append(row)
-    feed=build_feed(root,end,records,alerts)
+    feed=build_feed(root,end,records)
+    # On installation, cross-check the last historical day with known statements.
+    # This file is not part of the notification window or the forward feed.
+    if details and os.environ.get('CHECK_HISTORY')=='1':
+        pause(1.1)
+        day=BEGIN-STEP
+        control=normalize(day,request(day))
+        if control['documentCount']==0 or not control['candidates']:
+            raise ValueError('empty reference index')
+        for candidate in control['candidates']:
+            pause(1.1)
+            candidate.update(details(candidate))
+        print('Reference day verified. Matched reports:',len(control['candidates']))
+        save(root/'days'/(day.isoformat()+'.json'),control)
     save(root/'feed.json',feed)
     for row in records:
         save(root/'days'/(row['date']+'.json'),row)
     save(state,{'through':end.isoformat(),'checkedAt':now.isoformat(timespec='seconds'),
-        'firstRefreshed':first.isoformat(),'source':SOURCE,'attribution':LABEL,'checks':alerts,
+        'firstRefreshed':first.isoformat(),'source':SOURCE,'attribution':LABEL,'checks':alerts,'closed':[r['date'] for r in records if r['expectedClosed'] and r['documentCount']==0],
         'days':[{'date':x['date'],'count':x['documentCount'],'large':x['largeReportCount'],
                 'watched':x['candidates'],'visibilityChanges':len(x['visibilityChecks'])} for x in records]})
     print('EDINET index validated through',end,'| dates checked',len(records),'| matched',len(seen))
