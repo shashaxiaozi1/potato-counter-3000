@@ -1,0 +1,1306 @@
+{
+ "attribution": "Edited by the repository maintainer using EDINET (Financial Services Agency, Japan).",
+ "candidates": [
+  {
+   "code": "7729",
+   "detail": "provisional",
+   "docID": "S100ZQN2",
+   "duty": "2026-12-22",
+   "filer": "E34138",
+   "form": "initial",
+   "institution": "ValueAct",
+   "issuer": "E02289",
+   "joint": true,
+   "match": "code",
+   "parentDocID": null,
+   "pdf": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZQN2.pdf",
+   "primaryRatio": 0.0,
+   "primaryTransactions": [
+    [
+     "2026-12-21",
+     1215901,
+     "外",
+     13288.0
+    ],
+    [
+     "2026-12-22",
+     1554874,
+     "外",
+     14278.0
+    ],
+    [
+     "2026-12-22",
+     35300,
+     "内",
+     null
+    ]
+   ],
+   "primaryUnits": 0,
+   "ratio": 7.58,
+   "submitted": "2026-12-28 15:39",
+   "units": 3206675
+  },
+  {
+   "code": "3086",
+   "detail": "provisional",
+   "docID": "S100ZR36",
+   "duty": "2026-12-21",
+   "filer": "E33309",
+   "form": "change",
+   "institution": "3D",
+   "issuer": "E03516",
+   "joint": false,
+   "match": "code",
+   "parentDocID": "S100YFL5",
+   "pdf": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZR36.pdf",
+   "previous": 18.33,
+   "primaryPrevious": 18.33,
+   "primaryRatio": 19.4,
+   "primaryTransactions": [
+    [
+     "2026-10-23",
+     380500,
+     "内",
+     null
+    ],
+    [
+     "2026-10-23",
+     100,
+     "外",
+     2758.0
+    ],
+    [
+     "2026-10-26",
+     515200,
+     "内",
+     null
+    ],
+    [
+     "2026-10-26",
+     20800,
+     "外",
+     2838.0
+    ],
+    [
+     "2026-10-27",
+     486400,
+     "内",
+     null
+    ],
+    [
+     "2026-10-27",
+     64100,
+     "外",
+     2799.0
+    ],
+    [
+     "2026-10-28",
+     406300,
+     "内",
+     null
+    ],
+    [
+     "2026-10-28",
+     14500,
+     "外",
+     2764.0
+    ],
+    [
+     "2026-10-29",
+     364400,
+     "内",
+     null
+    ],
+    [
+     "2026-10-30",
+     375500,
+     "内",
+     null
+    ],
+    [
+     "2026-11-02",
+     240500,
+     "内",
+     null
+    ],
+    [
+     "2026-11-04",
+     1153200,
+     "内",
+     null
+    ],
+    [
+     "2026-11-04",
+     65600,
+     "外",
+     2896.0
+    ],
+    [
+     "2026-11-05",
+     221500,
+     "内",
+     null
+    ],
+    [
+     "2026-11-06",
+     640800,
+     "内",
+     null
+    ],
+    [
+     "2026-11-06",
+     8200,
+     "外",
+     2848.0
+    ],
+    [
+     "2026-11-09",
+     352900,
+     "内",
+     null
+    ],
+    [
+     "2026-11-10",
+     320900,
+     "内",
+     null
+    ],
+    [
+     "2026-11-10",
+     8500,
+     "外",
+     2979.0
+    ],
+    [
+     "2026-11-11",
+     180700,
+     "内",
+     null
+    ],
+    [
+     "2026-11-11",
+     9000,
+     "外",
+     3011.0
+    ],
+    [
+     "2026-11-12",
+     275200,
+     "内",
+     null
+    ],
+    [
+     "2026-11-12",
+     200,
+     "外",
+     3012.0
+    ],
+    [
+     "2026-11-13",
+     287900,
+     "内",
+     null
+    ],
+    [
+     "2026-11-13",
+     11300,
+     "外",
+     3102.0
+    ],
+    [
+     "2026-11-16",
+     251000,
+     "内",
+     null
+    ],
+    [
+     "2026-11-17",
+     340800,
+     "内",
+     null
+    ],
+    [
+     "2026-11-17",
+     54900,
+     "外",
+     3193.0
+    ],
+    [
+     "2026-11-18",
+     1005200,
+     "内",
+     null
+    ],
+    [
+     "2026-11-18",
+     28600,
+     "外",
+     3114.0
+    ],
+    [
+     "2026-11-19",
+     262700,
+     "内",
+     null
+    ],
+    [
+     "2026-11-19",
+     51200,
+     "外",
+     3174.0
+    ],
+    [
+     "2026-11-20",
+     517600,
+     "内",
+     null
+    ],
+    [
+     "2026-11-20",
+     20200,
+     "外",
+     3086.0
+    ],
+    [
+     "2026-11-24",
+     385500,
+     "内",
+     null
+    ],
+    [
+     "2026-11-24",
+     2000,
+     "外",
+     3043.0
+    ],
+    [
+     "2026-11-25",
+     391400,
+     "内",
+     null
+    ],
+    [
+     "2026-11-26",
+     231800,
+     "内",
+     null
+    ],
+    [
+     "2026-11-26",
+     12600,
+     "外",
+     3208.0
+    ],
+    [
+     "2026-11-27",
+     248300,
+     "内",
+     null
+    ],
+    [
+     "2026-11-27",
+     500,
+     "外",
+     3215.0
+    ],
+    [
+     "2026-11-30",
+     249200,
+     "内",
+     null
+    ],
+    [
+     "2026-11-30",
+     11600,
+     "外",
+     3247.0
+    ],
+    [
+     "2026-12-01",
+     727000,
+     "内",
+     null
+    ],
+    [
+     "2026-12-01",
+     55200,
+     "外",
+     3180.0
+    ],
+    [
+     "2026-12-02",
+     423100,
+     "内",
+     null
+    ],
+    [
+     "2026-12-02",
+     1000,
+     "外",
+     3080.0
+    ],
+    [
+     "2026-12-03",
+     309300,
+     "内",
+     null
+    ],
+    [
+     "2026-12-03",
+     21200,
+     "外",
+     3191.0
+    ],
+    [
+     "2026-12-04",
+     372000,
+     "内",
+     null
+    ],
+    [
+     "2026-12-04",
+     32500,
+     "外",
+     3154.0
+    ],
+    [
+     "2026-12-07",
+     354300,
+     "内",
+     null
+    ],
+    [
+     "2026-12-07",
+     24600,
+     "外",
+     3114.0
+    ],
+    [
+     "2026-12-08",
+     574000,
+     "内",
+     null
+    ],
+    [
+     "2026-12-08",
+     40300,
+     "外",
+     3009.0
+    ],
+    [
+     "2026-12-09",
+     151500,
+     "内",
+     null
+    ],
+    [
+     "2026-12-09",
+     12900,
+     "外",
+     3063.0
+    ],
+    [
+     "2026-12-10",
+     208700,
+     "内",
+     null
+    ],
+    [
+     "2026-12-10",
+     41700,
+     "外",
+     3159.0
+    ],
+    [
+     "2026-12-11",
+     546800,
+     "内",
+     null
+    ],
+    [
+     "2026-12-11",
+     28100,
+     "外",
+     3098.0
+    ],
+    [
+     "2026-12-14",
+     190100,
+     "内",
+     null
+    ],
+    [
+     "2026-12-14",
+     12200,
+     "外",
+     3064.0
+    ],
+    [
+     "2026-12-15",
+     552500,
+     "内",
+     null
+    ],
+    [
+     "2026-12-15",
+     34400,
+     "外",
+     2959.0
+    ],
+    [
+     "2026-12-16",
+     1219500,
+     "内",
+     null
+    ],
+    [
+     "2026-12-16",
+     60000,
+     "外",
+     2837.0
+    ],
+    [
+     "2026-12-17",
+     220800,
+     "内",
+     null
+    ],
+    [
+     "2026-12-17",
+     12100,
+     "外",
+     2878.0
+    ],
+    [
+     "2026-12-18",
+     326500,
+     "内",
+     null
+    ],
+    [
+     "2026-12-18",
+     15600,
+     "外",
+     2912.0
+    ],
+    [
+     "2026-12-21",
+     217200,
+     "内",
+     null
+    ],
+    [
+     "2026-12-21",
+     24500,
+     "外",
+     2911.0
+    ]
+   ],
+   "primaryUnits": 52484400,
+   "ratio": 19.4,
+   "submitted": "2026-12-28 15:40",
+   "units": 52484400
+  },
+  {
+   "code": "3050",
+   "detail": "provisional",
+   "docID": "S100ZQP5",
+   "duty": "2026-12-22",
+   "filer": "E31883",
+   "form": "initial",
+   "institution": "Oasis",
+   "issuer": "E03489",
+   "joint": false,
+   "match": "code",
+   "parentDocID": null,
+   "pdf": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZQP5.pdf",
+   "primaryRatio": 5.01,
+   "primaryTransactions": [
+    [
+     "2026-12-17",
+     100200,
+     "内",
+     null
+    ],
+    [
+     "2026-12-17",
+     6900,
+     "外",
+     1577.0
+    ],
+    [
+     "2026-12-18",
+     103300,
+     "内",
+     null
+    ],
+    [
+     "2026-12-18",
+     31600,
+     "外",
+     1560.0
+    ],
+    [
+     "2026-12-21",
+     73700,
+     "内",
+     null
+    ],
+    [
+     "2026-12-21",
+     41700,
+     "外",
+     1571.0
+    ],
+    [
+     "2026-12-22",
+     81800,
+     "内",
+     null
+    ],
+    [
+     "2026-12-22",
+     19700,
+     "外",
+     1580.0
+    ]
+   ],
+   "primaryUnits": 7346340,
+   "ratio": 5.01,
+   "submitted": "2026-12-28 16:01",
+   "units": 7346340
+  },
+  {
+   "code": "7988",
+   "detail": "provisional",
+   "docID": "S100ZQQS",
+   "duty": "2026-12-22",
+   "filer": "E31883",
+   "form": "initial",
+   "institution": "Oasis",
+   "issuer": "E02386",
+   "joint": false,
+   "match": "code",
+   "parentDocID": null,
+   "pdf": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZQQS.pdf",
+   "primaryRatio": 5.0,
+   "primaryTransactions": [
+    [
+     "2026-12-03",
+     -100,
+     "内",
+     null
+    ],
+    [
+     "2026-12-14",
+     60000,
+     "内",
+     null
+    ],
+    [
+     "2026-12-15",
+     90000,
+     "内",
+     null
+    ],
+    [
+     "2026-12-16",
+     90000,
+     "内",
+     null
+    ],
+    [
+     "2026-12-17",
+     90000,
+     "内",
+     null
+    ],
+    [
+     "2026-12-18",
+     88500,
+     "内",
+     null
+    ],
+    [
+     "2026-12-18",
+     1500,
+     "外",
+     2535.0
+    ],
+    [
+     "2026-12-21",
+     104800,
+     "内",
+     null
+    ],
+    [
+     "2026-12-21",
+     5200,
+     "外",
+     2565.0
+    ],
+    [
+     "2026-12-22",
+     106600,
+     "内",
+     null
+    ],
+    [
+     "2026-12-22",
+     3400,
+     "外",
+     2592.0
+    ]
+   ],
+   "primaryUnits": 9047032,
+   "ratio": 5.0,
+   "submitted": "2026-12-28 16:03",
+   "units": 9047032
+  },
+  {
+   "code": "7014",
+   "detail": "provisional",
+   "docID": "S100ZQRP",
+   "duty": "2026-12-23",
+   "filer": "E31883",
+   "form": "initial",
+   "institution": "Oasis",
+   "issuer": "E02129",
+   "joint": false,
+   "match": "code",
+   "parentDocID": null,
+   "pdf": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100ZQRP.pdf",
+   "primaryRatio": 5.15,
+   "primaryTransactions": [
+    [
+     "2026-12-22",
+     15600,
+     "内",
+     null
+    ],
+    [
+     "2026-12-22",
+     10400,
+     "外",
+     3812.0
+    ],
+    [
+     "2026-12-23",
+     33500,
+     "内",
+     null
+    ],
+    [
+     "2026-12-23",
+     81900,
+     "外",
+     3843.0
+    ]
+   ],
+   "primaryUnits": 3582100,
+   "ratio": 5.15,
+   "submitted": "2026-12-28 16:05",
+   "units": 3582100
+  }
+ ],
+ "date": "2026-12-28",
+ "documentCount": 413,
+ "indexValidated": true,
+ "largeReportCount": 79,
+ "otherFilers": [
+  {
+   "docID": "S100ZQF3",
+   "filer": "E08802",
+   "form": "change",
+   "issuer": "E00882",
+   "parentDocID": null,
+   "submitted": "2026-12-28 09:12"
+  },
+  {
+   "docID": "S100ZQXN",
+   "filer": "E38211",
+   "form": "change",
+   "issuer": "E37589",
+   "parentDocID": "S100WSEO",
+   "submitted": "2026-12-28 09:13"
+  },
+  {
+   "docID": "S100ZQXP",
+   "filer": "E38475",
+   "form": "change",
+   "issuer": "E03451",
+   "parentDocID": null,
+   "submitted": "2026-12-28 09:15"
+  },
+  {
+   "docID": "S100ZQXQ",
+   "filer": "E38475",
+   "form": "change",
+   "issuer": "E05112",
+   "parentDocID": "S100XVOW",
+   "submitted": "2026-12-28 09:16"
+  },
+  {
+   "docID": "S100ZQU8",
+   "filer": "E33883",
+   "form": "change",
+   "issuer": "E01984",
+   "parentDocID": null,
+   "submitted": "2026-12-28 09:45"
+  },
+  {
+   "docID": "S100ZQRO",
+   "filer": "E34251",
+   "form": "change",
+   "issuer": "E34177",
+   "parentDocID": null,
+   "submitted": "2026-12-28 10:08"
+  },
+  {
+   "docID": "S100ZQPU",
+   "filer": "E03532",
+   "form": "change",
+   "issuer": "E01330",
+   "parentDocID": "S100TGX3",
+   "submitted": "2026-12-28 10:09"
+  },
+  {
+   "docID": "S100ZQPV",
+   "filer": "E03532",
+   "form": "change",
+   "issuer": "E04326",
+   "parentDocID": null,
+   "submitted": "2026-12-28 10:09"
+  },
+  {
+   "docID": "S100ZQX6",
+   "filer": "E40588",
+   "form": "change",
+   "issuer": "E02922",
+   "parentDocID": "S100XHI2",
+   "submitted": "2026-12-28 10:51"
+  },
+  {
+   "docID": "S100ZQPN",
+   "filer": "E34251",
+   "form": "change",
+   "issuer": "E34177",
+   "parentDocID": null,
+   "submitted": "2026-12-28 10:56"
+  },
+  {
+   "docID": "S100ZOG2",
+   "filer": "E03450",
+   "form": "change",
+   "issuer": "E26444",
+   "parentDocID": null,
+   "submitted": "2026-12-28 11:14"
+  },
+  {
+   "docID": "S100ZQZ2",
+   "filer": "E31237",
+   "form": "correction",
+   "issuer": "E30998",
+   "parentDocID": "S100ZL9L",
+   "submitted": "2026-12-28 11:20"
+  },
+  {
+   "docID": "S100ZPHK",
+   "filer": "E04757",
+   "form": "change",
+   "issuer": "E02991",
+   "parentDocID": null,
+   "submitted": "2026-12-28 11:23"
+  },
+  {
+   "docID": "S100ZPSH",
+   "filer": "E20633",
+   "form": "change",
+   "issuer": "E05041",
+   "parentDocID": "S100YNUK",
+   "submitted": "2026-12-28 11:25"
+  },
+  {
+   "docID": "S100ZQWD",
+   "filer": "E38341",
+   "form": "correction",
+   "issuer": "E38168",
+   "parentDocID": "S100V8NL",
+   "submitted": "2026-12-28 11:29"
+  },
+  {
+   "docID": "S100ZQW5",
+   "filer": "E38341",
+   "form": "correction",
+   "issuer": "E38168",
+   "parentDocID": "S100YVRC",
+   "submitted": "2026-12-28 11:29"
+  },
+  {
+   "docID": "S100ZQND",
+   "filer": "E38341",
+   "form": "correction",
+   "issuer": "E38168",
+   "parentDocID": "S100ZHJR",
+   "submitted": "2026-12-28 11:31"
+  },
+  {
+   "docID": "S100ZQS5",
+   "filer": "E39263",
+   "form": "change",
+   "issuer": "E38078",
+   "parentDocID": null,
+   "submitted": "2026-12-28 11:39"
+  },
+  {
+   "docID": "S100ZQEH",
+   "filer": "E34144",
+   "form": "change",
+   "issuer": "E34094",
+   "parentDocID": null,
+   "submitted": "2026-12-28 11:56"
+  },
+  {
+   "docID": "S100ZQOW",
+   "filer": "E26867",
+   "form": "change",
+   "issuer": "E01459",
+   "parentDocID": null,
+   "submitted": "2026-12-28 12:02"
+  },
+  {
+   "docID": "S100ZPSZ",
+   "filer": "E37066",
+   "form": "change",
+   "issuer": "E36961",
+   "parentDocID": null,
+   "submitted": "2026-12-28 12:11"
+  },
+  {
+   "docID": "S100ZQZF",
+   "filer": "E40193",
+   "form": "change",
+   "issuer": "E34851",
+   "parentDocID": null,
+   "submitted": "2026-12-28 12:17"
+  },
+  {
+   "docID": "S100ZQV7",
+   "filer": "E39546",
+   "form": "change",
+   "issuer": "E39405",
+   "parentDocID": "S100T3CS",
+   "submitted": "2026-12-28 12:37"
+  },
+  {
+   "docID": "S100ZPY2",
+   "filer": "E37332",
+   "form": "change",
+   "issuer": "E37115",
+   "parentDocID": null,
+   "submitted": "2026-12-28 12:57"
+  },
+  {
+   "docID": "S100ZR03",
+   "filer": "E04869",
+   "form": "change",
+   "issuer": "E37147",
+   "parentDocID": null,
+   "submitted": "2026-12-28 13:04"
+  },
+  {
+   "docID": "S100ZPBN",
+   "filer": "E37678",
+   "form": "change",
+   "issuer": "E02922",
+   "parentDocID": null,
+   "submitted": "2026-12-28 13:21"
+  },
+  {
+   "docID": "S100ZQY3",
+   "filer": "E40741",
+   "form": "correction",
+   "issuer": "E34071",
+   "parentDocID": "S100Y40L",
+   "submitted": "2026-12-28 13:44"
+  },
+  {
+   "docID": "S100ZR1E",
+   "filer": "E40588",
+   "form": "correction",
+   "issuer": "E02922",
+   "parentDocID": "S100ZQX6",
+   "submitted": "2026-12-28 13:56"
+  },
+  {
+   "docID": "S100ZQZZ",
+   "filer": "E42355",
+   "form": "initial",
+   "issuer": "E00010",
+   "parentDocID": null,
+   "submitted": "2026-12-28 13:59"
+  },
+  {
+   "docID": "S100ZQ9P",
+   "filer": "E23615",
+   "form": "change",
+   "issuer": "E40500",
+   "parentDocID": null,
+   "submitted": "2026-12-28 14:08"
+  },
+  {
+   "docID": "S100ZNRM",
+   "filer": "E10387",
+   "form": "change",
+   "issuer": "E01210",
+   "parentDocID": "S100WSCC",
+   "submitted": "2026-12-28 14:09"
+  },
+  {
+   "docID": "S100ZPP0",
+   "filer": "E36974",
+   "form": "change",
+   "issuer": "E37021",
+   "parentDocID": null,
+   "submitted": "2026-12-28 14:42"
+  },
+  {
+   "docID": "S100ZQ5T",
+   "filer": "E35782",
+   "form": "change",
+   "issuer": "E35764",
+   "parentDocID": null,
+   "submitted": "2026-12-28 14:46"
+  },
+  {
+   "docID": "S100ZR1A",
+   "filer": "E26608",
+   "form": "change",
+   "issuer": "E26444",
+   "parentDocID": "S100VJ8C",
+   "submitted": "2026-12-28 14:50"
+  },
+  {
+   "docID": "S100ZQZ9",
+   "filer": "E39685",
+   "form": "change",
+   "issuer": "E03093",
+   "parentDocID": null,
+   "submitted": "2026-12-28 15:21"
+  },
+  {
+   "docID": "S100ZQ03",
+   "filer": "E42549",
+   "form": "initial",
+   "issuer": "E03004",
+   "parentDocID": null,
+   "submitted": "2026-12-28 15:24"
+  },
+  {
+   "docID": "S100ZN07",
+   "filer": "E06779",
+   "form": "change",
+   "issuer": "E01849",
+   "parentDocID": null,
+   "submitted": "2026-12-28 15:28"
+  },
+  {
+   "docID": "S100ZR0E",
+   "filer": "E02497",
+   "form": "change",
+   "issuer": "E00792",
+   "parentDocID": "S100ZNCR",
+   "submitted": "2026-12-28 15:30"
+  },
+  {
+   "docID": "S100ZQB3",
+   "filer": "E35106",
+   "form": "change",
+   "issuer": "E35028",
+   "parentDocID": null,
+   "submitted": "2026-12-28 15:30"
+  },
+  {
+   "docID": "S100ZQV9",
+   "filer": "E38987",
+   "form": "correction",
+   "issuer": "E38979",
+   "parentDocID": "S100ZPMU",
+   "submitted": "2026-12-28 15:30"
+  },
+  {
+   "docID": "S100ZPXQ",
+   "filer": "E35873",
+   "form": "change",
+   "issuer": "E33039",
+   "parentDocID": null,
+   "submitted": "2026-12-28 15:30"
+  },
+  {
+   "docID": "S100ZQHW",
+   "filer": "E23594",
+   "form": "change",
+   "issuer": "E35510",
+   "parentDocID": "S100ZNBR",
+   "submitted": "2026-12-28 15:34"
+  },
+  {
+   "docID": "S100ZR34",
+   "filer": "E02497",
+   "form": "change",
+   "issuer": "E00792",
+   "parentDocID": "S100ZNCR",
+   "submitted": "2026-12-28 15:36"
+  },
+  {
+   "docID": "S100ZR2O",
+   "filer": "E35223",
+   "form": "initial",
+   "issuer": "E26096",
+   "parentDocID": null,
+   "submitted": "2026-12-28 15:40"
+  },
+  {
+   "docID": "S100ZQSE",
+   "filer": "E35239",
+   "form": "change",
+   "issuer": "E00721",
+   "parentDocID": "S100WW2G",
+   "submitted": "2026-12-28 15:44"
+  },
+  {
+   "docID": "S100ZNJ2",
+   "filer": "E12390",
+   "form": "change",
+   "issuer": "E03724",
+   "parentDocID": null,
+   "submitted": "2026-12-28 15:53"
+  },
+  {
+   "docID": "S100ZR2K",
+   "filer": "E39138",
+   "form": "change",
+   "issuer": "E39009",
+   "parentDocID": "S100S3K7",
+   "submitted": "2026-12-28 16:00"
+  },
+  {
+   "docID": "S100ZQQH",
+   "filer": "E34662",
+   "form": "correction",
+   "issuer": "E34509",
+   "parentDocID": "S100ZKZX",
+   "submitted": "2026-12-28 16:01"
+  },
+  {
+   "docID": "S100ZO3J",
+   "filer": "E39260",
+   "form": "change",
+   "issuer": "E39023",
+   "parentDocID": "S100XC2W",
+   "submitted": "2026-12-28 16:02"
+  },
+  {
+   "docID": "S100ZQR2",
+   "filer": "E34662",
+   "form": "correction",
+   "issuer": "E34509",
+   "parentDocID": "S100ZLVO",
+   "submitted": "2026-12-28 16:02"
+  },
+  {
+   "docID": "S100ZP9A",
+   "filer": "E39585",
+   "form": "correction",
+   "issuer": "E02410",
+   "parentDocID": "S100ZNVD",
+   "submitted": "2026-12-28 16:04"
+  },
+  {
+   "docID": "S100ZQHQ",
+   "filer": "E39260",
+   "form": "change",
+   "issuer": "E39023",
+   "parentDocID": "S100XC2W",
+   "submitted": "2026-12-28 16:04"
+  },
+  {
+   "docID": "S100ZR2E",
+   "filer": "E40123",
+   "form": "change",
+   "issuer": "E32753",
+   "parentDocID": "S100UHU1",
+   "submitted": "2026-12-28 16:08"
+  },
+  {
+   "docID": "S100ZR38",
+   "filer": "E40123",
+   "form": "initial",
+   "issuer": "E32753",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:10"
+  },
+  {
+   "docID": "S100ZQWQ",
+   "filer": "E33215",
+   "form": "change",
+   "issuer": "E05665",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:15"
+  },
+  {
+   "docID": "S100ZQWV",
+   "filer": "E33215",
+   "form": "change",
+   "issuer": "E05665",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:16"
+  },
+  {
+   "docID": "S100ZQWE",
+   "filer": "E10227",
+   "form": "change",
+   "issuer": "E42353",
+   "parentDocID": "S100ZQF1",
+   "submitted": "2026-12-28 16:17"
+  },
+  {
+   "docID": "S100ZPVF",
+   "filer": "E08576",
+   "form": "change",
+   "issuer": "E04591",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:20"
+  },
+  {
+   "docID": "S100ZR45",
+   "filer": "E37678",
+   "form": "correction",
+   "issuer": "E02922",
+   "parentDocID": "S100ZPBN",
+   "submitted": "2026-12-28 16:22"
+  },
+  {
+   "docID": "S100ZQ7U",
+   "filer": "E22416",
+   "form": "change",
+   "issuer": "E03807",
+   "parentDocID": "S100UODU",
+   "submitted": "2026-12-28 16:30"
+  },
+  {
+   "docID": "S100ZR1V",
+   "filer": "E41014",
+   "form": "initial",
+   "issuer": "E35163",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:30"
+  },
+  {
+   "docID": "S100ZR3V",
+   "filer": "E34410",
+   "form": "change",
+   "issuer": "E34318",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:30"
+  },
+  {
+   "docID": "S100ZR3R",
+   "filer": "E31830",
+   "form": "change",
+   "issuer": "E31742",
+   "parentDocID": "S100X9NE",
+   "submitted": "2026-12-28 16:31"
+  },
+  {
+   "docID": "S100ZR4G",
+   "filer": "E03816",
+   "form": "change",
+   "issuer": "E33825",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:33"
+  },
+  {
+   "docID": "S100ZR3O",
+   "filer": "E41395",
+   "form": "change",
+   "issuer": "E37304",
+   "parentDocID": "S100Z7M5",
+   "submitted": "2026-12-28 16:34"
+  },
+  {
+   "docID": "S100ZR3B",
+   "filer": "E39188",
+   "form": "correction",
+   "issuer": "E39133",
+   "parentDocID": "S100ZMPR",
+   "submitted": "2026-12-28 16:39"
+  },
+  {
+   "docID": "S100ZQWC",
+   "filer": "E42614",
+   "form": "initial",
+   "issuer": "E05625",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:40"
+  },
+  {
+   "docID": "S100ZR3Y",
+   "filer": "E39188",
+   "form": "correction",
+   "issuer": "E39133",
+   "parentDocID": "S100ZMR7",
+   "submitted": "2026-12-28 16:40"
+  },
+  {
+   "docID": "S100ZR4P",
+   "filer": "E37581",
+   "form": "change",
+   "issuer": "E37508",
+   "parentDocID": "S100NTAA",
+   "submitted": "2026-12-28 16:43"
+  },
+  {
+   "docID": "S100ZR4L",
+   "filer": "E30201",
+   "form": "change",
+   "issuer": "E30053",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:44"
+  },
+  {
+   "docID": "S100ZR41",
+   "filer": "E42613",
+   "form": "initial",
+   "issuer": "E42314",
+   "parentDocID": null,
+   "submitted": "2026-12-28 16:53"
+  },
+  {
+   "docID": "S100ZQA9",
+   "filer": "E10670",
+   "form": "change",
+   "issuer": "E01828",
+   "parentDocID": "S100Y2NH",
+   "submitted": "2026-12-28 17:02"
+  },
+  {
+   "docID": "S100ZR4O",
+   "filer": "E32579",
+   "form": "change",
+   "issuer": "E05360",
+   "parentDocID": "S100V3M4",
+   "submitted": "2026-12-28 17:02"
+  },
+  {
+   "docID": "S100ZR3M",
+   "filer": "E39735",
+   "form": "change",
+   "issuer": "E39645",
+   "parentDocID": null,
+   "submitted": "2026-12-28 17:11"
+  }
+ ],
+ "source": "https://disclosure2.edinet-fsa.go.jp/",
+ "visibilityChecks": []
+}
