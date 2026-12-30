@@ -1,0 +1,19 @@
+{
+ "attribution": "Edited by the repository maintainer using EDINET (Financial Services Agency, Japan).",
+ "checkedAt": "2026-12-30T12:01:07+09:00",
+ "checks": [
+  "Check holiday or empty filing day 2026-12-29"
+ ],
+ "days": [
+  {
+   "count": 0,
+   "date": "2026-12-29",
+   "large": 0,
+   "visibilityChanges": 0,
+   "watched": []
+  }
+ ],
+ "firstRefreshed": "2026-12-29",
+ "source": "https://disclosure2.edinet-fsa.go.jp/",
+ "through": "2026-12-29"
+}
