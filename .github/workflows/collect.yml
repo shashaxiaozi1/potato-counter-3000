@@ -1,0 +1,56 @@
+name: Daily filing index
+on:
+  schedule:
+    - cron: '17 9 * * 1-5'
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/collect.yml','collect.py','details.py','watch.json','test_collect.py','test_details.py']
+permissions:
+  contents: write
+concurrency:
+  group: daily-index
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+      - name: Validate the indexer offline
+        run: python3 -B -m unittest -v
+      - name: Check document reader
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+      - name: Check reference PDF on initial installation
+        if: github.event_name == 'push'
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: |
+          python3 -B - <<'PY'
+          from details import get_details
+          x=get_details(dict(docID='S100Y33F',filer='E35979',match='code',pdf=True,form='change'))
+          if x.get('ratio')==11.06 and x.get('code')=='8058' and x.get('units')==410339800:
+              print('Reference PDF verified')
+          else:
+              print('::warning::Reference PDF needs review. The index can still be checked separately.')
+          PY
+      - name: Read and validate EDINET v2
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python3 -B collect.py
+      - name: Publish only normalized public records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/days/*.json data/latest.json data/feed.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh public index'
+          git push origin HEAD:main

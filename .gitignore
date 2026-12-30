@@ -1,0 +1,14 @@
+.env
+.env.*
+*.log
+*.pdf
+*.xlsx
+*.csv
+*.zip
+*.pem
+*.key
+*.tmp
+__pycache__/
+private/
+node_modules/
+.DS_Store
