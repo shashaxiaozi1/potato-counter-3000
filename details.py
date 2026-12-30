@@ -1,5 +1,5 @@
 """Read selected public numeric fields from Japanese large holding reports. No PDF is saved."""
-import re, unicodedata, urllib.parse, urllib.request, os, subprocess
+import re, unicodedata, urllib.error, urllib.parse, urllib.request, os, subprocess
 from datetime import date
 from decimal import Decimal
 from shutil import which
@@ -84,6 +84,8 @@ def get_details(row):
         with urllib.request.build_opener(NoRedirect()).open(url,timeout=35) as res:
             raw=res.read(16_000_001)
         return read_pdf(raw,row['filer'])
+    except urllib.error.HTTPError as err:
+        return {'detail':'rate_limit' if err.code==429 else 'unavailable'}
     except Exception:
         return {'detail':'unavailable'}
 

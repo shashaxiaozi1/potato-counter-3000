@@ -162,12 +162,18 @@ def collect(now,root,request=fetch,pause=time.sleep,details=None):
         d=first+STEP*k
         if k: pause(1.1)
         row=normalize(d,request(d))
+        f=root/'days'/(d.isoformat()+'.json')
+        cached={x['docID']:x for x in json.loads(f.read_text())['candidates']} if f.is_file() else {}
         for item in row['candidates']:
             if item['docID'] in seen: raise ValueError('cross-day duplicate')
             seen.add(item['docID'])
             if details:
-                pause(1.1)
-                item.update(details(item))
+                old=cached.get(item['docID'],{})
+                if old.get('detail')=='provisional' and all(old.get(k)==v for k,v in item.items()):
+                    item.update(old)
+                else:
+                    pause(1.1)
+                    item.update(details(item))
         if not expected_closed(d) and row['documentCount']==0:
             alerts.append('Check holiday or empty filing day '+d.isoformat())
         row['expectedClosed']=expected_closed(d)

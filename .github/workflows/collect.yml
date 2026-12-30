@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/collect.yml','collect.py','details.py','watch.json','test_collect.py','test_details.py']
+    paths: ['.github/workflows/collect.yml','collect.py','details.py','watch.json','test_collect.py','test_details.py','archive.py','test_archive.py','lookup/**']
 permissions:
   contents: write
 concurrency:
@@ -54,4 +54,15 @@ jobs:
           git add -- data/days/*.json data/latest.json data/feed.json
           git diff --cached --quiet && exit 0
           git commit -m 'Refresh public index'
+          git push origin HEAD:main
+      - name: Read a small batch of earlier public reports
+        timeout-minutes: 5
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python3 -B archive.py
+      - name: Save public archive fields separately
+        run: |
+          git add -- data/archive.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh archived numeric fields'
           git push origin HEAD:main
