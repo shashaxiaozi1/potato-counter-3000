@@ -1,0 +1,45 @@
+name: EDINET connection check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check.yml']
+permissions: {}
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify the previous complete filing day
+        shell: python
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: |
+          import json, os, sys, urllib.request, urllib.error, urllib.parse
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          key = os.environ.get('EDINET_API_KEY','').strip()
+          if not key:
+              sys.exit('Missing EDINET_API_KEY repository secret.')
+          day = '2026-12-28'
+          url = 'https://api.edinet-fsa.go.jp/api/v2/documents.json?' + urllib.parse.urlencode(
+              {'date': day, 'type': 2, 'Subscription-Key': key})
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(url,timeout=40) as response:
+                  data = json.loads(response.read(32_000_000).decode('utf-8-sig'))
+              meta = data['metadata']
+              if str(meta['status'])!='200' or meta['parameter']['date'] != day:
+                  sys.exit('Unexpected EDINET status or date.')
+              rows=data['results']
+              if not rows or not isinstance(rows,list) or int(meta['resultset']['count']) != len(rows):
+                  sys.exit('Empty or inconsistent EDINET response.')
+              n=sum(str(row.get('docTypeCode')) in ('350','360') for row in rows)
+              print('EDINET verified',day,'documents',len(rows),'large holding filings',n)
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+                  print('EDINET v2 verified',day,'documents',len(rows),'large holding filings',n,file=out)
+          except urllib.error.HTTPError as err:
+              sys.exit('EDINET HTTP status ' + str(int(err.code)))
+          except Exception as err:
+              sys.exit('EDINET check incomplete, error type ' + type(err).__name__)
