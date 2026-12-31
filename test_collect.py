@@ -21,8 +21,8 @@ def run(at,root,request=body):
 
 class Check(TestCase):
     def test_roster(self):
-        self.assertEqual(len(set(WATCH.values())),26)
-        self.assertEqual(len(WATCH),28)
+        self.assertEqual(len(set(WATCH.values())),29)
+        self.assertEqual(len(WATCH),31)
         self.assertEqual(WATCH['E31250'],'Wellington')
         self.assertEqual(WATCH['E35979'],'Berkshire')
         self.assertEqual(WATCH['E32101'],'UGS')
@@ -30,6 +30,21 @@ class Check(TestCase):
         self.assertEqual(WATCH['E34576'],'Global Alpha')
         self.assertEqual(WATCH['E41402'],WATCH['E34566'])
         self.assertEqual(WATCH['E39237'],WATCH['E08827'])
+    def test_public_identifiers(self):
+        filers={'E09662':'Orbis','E39665':'Zennor','E35943':'GMO','E34138':'ValueAct',
+                'E35393':'City Index Eleventh','E40155':'fundnote','E40713':'Axium'}
+        batch=[filing('S1000%03d'%i,edinetCode=code)for i,code in enumerate(filers)]
+        result=normalize(DAY,body(DAY,*batch))
+        self.assertEqual({v['filer']:v['institution']for v in result['candidates']},filers)
+        self.assertTrue(all(v['match']=='code'for v in result['candidates']))
+        candidates=['オービス・インベストメント・マネジメント・リミテッド',
+                    'Zennor Asset Management LLP', 'Grantham, Mayo, Van Otterloo & Co. LLC',
+                    'GMOインターネットグループ株式会社']
+        batch=[filing('S1001%03d'%i,edinetCode='E99999',filerName=n)for i,n in enumerate(candidates)]
+        result=normalize(DAY,body(DAY,*batch))
+        self.assertEqual([v['institution']for v in result['candidates']],['Orbis','Zennor','GMO'])
+        self.assertTrue(all(v['match']=='name-review'for v in result['candidates']))
+        self.assertEqual(len(result['otherFilers']),1)
     def test_issuer_not_submitter_and_filter(self):
         r=normalize(DAY,body(DAY,filing(),filing('S1000001',docTypeCode='030',docDescription='有価証券届出書'),
                               filing('S1000002',edinetCode='E00001')))

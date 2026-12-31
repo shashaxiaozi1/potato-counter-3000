@@ -16,6 +16,10 @@ SOURCE = 'https://disclosure2.edinet-fsa.go.jp/'
 LABEL = 'Edited by the repository maintainer using EDINET (Financial Services Agency, Japan).'
 # Also flag possible filing-name changes. Never assign a stage from a fuzzy match.
 ALIASES = {
+ 'orbisinvestmentmanagement':'Orbis','オービスインベストメントマネジメント':'Orbis',
+ 'zennorassetmanagement':'Zennor','ゼナーアセットマネジメント':'Zennor',
+ 'granthammayovanotterloo':'GMO','グランサムマヨヴァンオッテルロー':'GMO',
+ 'cityindexeleventh':'City Index Eleventh',
  'nationalindemnity':'Berkshire','ナショナルインデムニティー':'Berkshire',
  'wellingtonmanagement':'Wellington','ウエリントンマネージメント':'Wellington',
  'ウェリントンマネージメント':'Wellington','ウェリントンマネジメント':'Wellington',
