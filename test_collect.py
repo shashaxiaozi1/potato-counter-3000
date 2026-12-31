@@ -21,8 +21,9 @@ def run(at,root,request=body):
 
 class Check(TestCase):
     def test_roster(self):
-        self.assertEqual(len(set(WATCH.values())),25)
-        self.assertEqual(len(WATCH),27)
+        self.assertEqual(len(set(WATCH.values())),26)
+        self.assertEqual(len(WATCH),28)
+        self.assertEqual(WATCH['E31250'],'Wellington')
         self.assertEqual(WATCH['E35979'],'Berkshire')
         self.assertEqual(WATCH['E32101'],'UGS')
         self.assertEqual(WATCH['E38649'],'Swiss-Asia')
@@ -38,6 +39,13 @@ class Check(TestCase):
         self.assertNotIn('99990',json.dumps(r))
     def test_duplicate_snapshot_is_rejected(self):
         with self.assertRaises(ValueError): normalize(DAY,body(DAY,filing(),filing()))
+    def test_wellington_filer_and_name_review(self):
+        docs = [filing('S1000001', edinetCode='E31250', docDescription='変更報告書（特例対象株券等）'),
+                filing('S1000002', edinetCode='E00000', filerName='ウエリントン・マネージメント・カンパニー'),
+                filing('S1000003', edinetCode='E00002', filerName='Wellington Management Company LLP')]
+        result = normalize(DAY, body(DAY, *docs))
+        self.assertEqual([(v['institution'],v['match']) for v in result['candidates']],
+                         [('Wellington','code'),('Wellington','name-review'),('Wellington','name-review')])
     def test_check_name(self):
         x=normalize(DAY,body(DAY,filing(edinetCode='E00000',filerName='３Ｄ　Ｉｎｖｅｓｔｍｅｎｔ　Ｐａｒｔｎｅｒｓ')))
         self.assertEqual(x['candidates'][0]['match'],'name-review')

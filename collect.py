@@ -17,6 +17,8 @@ LABEL = 'Edited by the repository maintainer using EDINET (Financial Services Ag
 # Also flag possible filing-name changes. Never assign a stage from a fuzzy match.
 ALIASES = {
  'nationalindemnity':'Berkshire','ナショナルインデムニティー':'Berkshire',
+ 'wellingtonmanagement':'Wellington','ウエリントンマネージメント':'Wellington',
+ 'ウェリントンマネージメント':'Wellington','ウェリントンマネジメント':'Wellington',
  'swissasia':'Swiss-Asia', 'スイスアジア':'Swiss-Asia',
  'ugsassetmanagement':'UGS', 'ユージーエスアセット':'UGS',
  'globalalphacapitalmanagement':'Global Alpha','グローバルアルファキャピタル':'Global Alpha',
