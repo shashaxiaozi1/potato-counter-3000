@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/collect.yml','collect.py','details.py','watch.json','test_collect.py','test_details.py','archive.py','test_archive.py','lookup/**']
+    paths: ['.github/workflows/collect.yml','market.py','test_market.py','collect.py','details.py','watch.json','test_collect.py','test_details.py','archive.py','test_archive.py','lookup/**']
 permissions:
   contents: write
 concurrency:
@@ -65,4 +65,26 @@ jobs:
           git add -- data/archive.json
           git diff --cached --quiet && exit 0
           git commit -m 'Refresh archived numeric fields'
+          git push origin HEAD:main
+  market:
+    name: Update end-of-day returns
+    needs: collect
+    if: always() && !cancelled() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+      - name: Check dates, market data and corporate actions
+        run: python3 -B -m unittest -v test_market
+      - name: Calculate daily returns independently of filings
+        run: python3 -B market.py
+      - name: Persist daily changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/market.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update daily returns'
           git push origin HEAD:main
