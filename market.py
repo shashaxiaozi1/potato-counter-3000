@@ -2,7 +2,6 @@
 import json
 import math
 import re
-import sys
 import time
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
@@ -129,7 +128,7 @@ def refresh(old, codes, now, read=source, pause=time.sleep, budget=600):
         raise ValueError('clock moved backwards')
     if end == prev and not lookup:
         return old
-    if end == prev and len(lookup[prev]['s']) == len(codes) and now.hour >= 16:
+    if end == prev and len(lookup[prev]['s']) == len(codes) and (now.hour >= 16 or (now.date()-date.fromisoformat(prev)).days>1):
         return old
     bench, _ = acquire(INDEX, end, set(), read)
     if not bench or max(bench)<prev or prev not in bench:
@@ -148,6 +147,7 @@ def refresh(old, codes, now, read=source, pause=time.sleep, budget=600):
             raise ValueError('inconsistent trading calendar')
         lookup.setdefault(b,{'prev':a,'d':b,'s':{}})['ix']=v
     needed = {d for pair in sessions for d in pair}
+    fresh = 0
     start = time.monotonic()
     # Retry missing rows first, including on the next morning check.
     for c in sorted(codes,key=lambda c: (c in lookup[sessions[-1][1]]['s'],c)):
@@ -157,10 +157,27 @@ def refresh(old, codes, now, read=source, pause=time.sleep, budget=600):
         sym = c+('.N' if c=='9357' else '.T')
         bars, splits = acquire(sym,end,needed,read)
         for a,b in sessions:
-            f = splits.get(b,1)
-            vals = change(bars.get(a),bars.get(b),f)
+            # Resume from the last verified quote after a halt or a missing day.
+            # Leave the missing day itself blank. Do not infer an unconfirmed split.
+            ref = a
+            if a != BASE and c not in lookup[a]['s']:
+                ref = max((d for d,r in lookup.items() if d<a and c in r['s']),default=BASE)
+            f = math.prod((factor or 0) for dt,factor in splits.items() if ref<dt<=b)
+            vals = change(bars.get(ref),bars.get(b),f)
+            dest = lookup[b]
             if vals is not None:
-                lookup[b]['s'][c] = vals
+                dest['s'][c] = vals
+                if ref!=a:
+                    dest.setdefault('ref',{})[c]=ref
+                elif c in dest.get('ref',{}):
+                    dest['ref'].pop(c)
+                    if not dest['ref']:
+                        del dest['ref']
+                if b==sessions[-1][1]:
+                    fresh+=1
+    print('Verified directly this run',sessions[-1][1],fresh,'/',len(codes))
+    if fresh < .8*len(codes):
+        raise ValueError('insufficient independent price checks')
     days = []
     for d, day in sorted(lookup.items()):
         if day['prev']!=(days[-1]['d'] if days else BASE):

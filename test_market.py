@@ -46,3 +46,20 @@ class Market(unittest.TestCase):
         with self.assertRaises(ValueError):run(old,bad=CODES[:2])
         with self.assertRaises(ValueError):run(old,gap=True)
         self.assertEqual(old,OLD)
+
+    def test_halt_and_recovery(self):
+        hist = run(bad=CODES[:1])
+        def gap(symbol,end,*args):
+            bars={BASE:(96,100),NEXT:(101,105)}
+            if not symbol.startswith(CODES[0]):
+                bars[DAY]=(100,102)
+            return bars,{}
+        days=refresh(hist,CODES,datetime(2027,1,4,18,17,tzinfo=TOKYO),gap,lambda _:None)['days']
+        self.assertNotIn(CODES[0], days[0]['s'])
+        self.assertEqual(days[1]['ref'][CODES[0]],BASE)
+        self.assertEqual(days[1]['s'][CODES[0]],[UNITS//100,UNITS//20])
+
+    def test_partial_refresh_cannot_pass_as_live(self):
+        hist=run()
+        with self.assertRaises(ValueError):
+            run(hist,now=NOW.replace(day=31,hour=6),bad=CODES[:2])
