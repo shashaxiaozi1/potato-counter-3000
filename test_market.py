@@ -1,7 +1,7 @@
 import copy
 import unittest
 from datetime import datetime
-from market import parse_html, refresh, change, completed, TOKYO, BASE, UNITS
+from market import parse_html, refresh, change, completed, check_interval, TOKYO, BASE, UNITS
 
 DAY = "2026-12-30"
 NEXT = "2027-01-04"
@@ -25,6 +25,36 @@ class Market(unittest.TestCase):
         self.assertEqual(completed(NOW.replace(day=31)),DAY)
         self.assertEqual(completed(datetime(2027,1,4,6,17,tzinfo=TOKYO)),DAY)
         self.assertEqual(completed(datetime(2027,1,4,18,17,tzinfo=TOKYO)),NEXT)
+        for day in (1,2,3):
+            self.assertEqual(completed(datetime(2027,1,day,18,17,tzinfo=TOKYO)),DAY)
+        self.assertEqual(completed(datetime(2027,1,11,18,17,tzinfo=TOKYO)),'2027-01-08')
+        self.assertEqual(completed(datetime(2027,5,6,6,17,tzinfo=TOKYO)),'2027-04-30')
+
+    def test_session_continuity(self):
+        check_interval(DAY,NEXT)
+        check_interval('2027-01-08','2027-01-12')
+        check_interval('2027-04-30','2027-05-06')
+        check_interval('2027-12-30','2028-01-04')
+        for day in ['2026-12-31','2027-01-01','2027-01-03','2027-01-05']:
+            with self.assertRaises(ValueError):
+                check_interval(DAY,day)
+
+    def test_missing_first_session_and_recovery(self):
+        old = run()
+        previous = copy.deepcopy(old)
+        when = datetime(2027,1,5,18,17,tzinfo=TOKYO)
+        def quote(*args):
+            return {BASE:(99,100),DAY:(101,102),'2027-01-05':(103,105)},{}
+        with self.assertRaisesRegex(ValueError, '2027-01-04'):
+            refresh(old,CODES,when,quote,lambda _:None)
+        self.assertEqual(old,previous)
+        def backfill(*args):
+            return {**quote()[0],NEXT:(104,101)},{}
+        fixed = refresh(old,CODES,when,backfill,lambda _:None)
+        self.assertEqual([d['d'] for d in fixed['days']],[DAY,NEXT,'2027-01-05'])
+        self.assertEqual(fixed['days'][0],previous['days'][0])
+        self.assertEqual(fixed['days'][1]['ix'],change((101,102),(104,101)))
+        self.assertEqual(fixed['days'][2]['ix'],change((104,101),(103,105)))
     def test_split_guard(self):
         self.assertEqual(change((100,100),(50,51),2),[0,UNITS//50,2])
         self.assertIsNone(change((100,100),(50,51)))

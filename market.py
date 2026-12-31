@@ -16,10 +16,38 @@ BASE = "2026-12-29"
 INDEX = "998405.T"
 UNITS = 10**10
 
+# JPX cash-equity calendar. Dec 31 and Jan 1–3 are annual closures.
+# https://www.jpx.co.jp/corporate/about-jpx/calendar/index.html
+JPX_HOLIDAYS = {
+    date(2027, m, d) for m, d in (
+        (1,11),(2,11),(2,23),(3,21),(3,22),(4,29),(5,3),(5,4),(5,5),
+        (7,19),(8,11),(9,20),(9,23),(10,11),(11,3),(11,23)
+    )
+}
+
+
+def is_session(d):
+    return (d.weekday() < 5 and (d.month, d.day) not in {(12,31),(1,1),(1,2),(1,3)}
+            and d not in JPX_HOLIDAYS)
+
+
+def check_interval(previous, current):
+    a, b = date.fromisoformat(previous), date.fromisoformat(current)
+    if b <= a or not is_session(a) or not is_session(b):
+        raise ValueError('invalid TOPIX trading date')
+    # A missing benchmark session would collapse two returns and hide drawdown.
+    # Only enforce the complete sequence inside the published calendar.
+    if a >= date.fromisoformat(BASE) and a.year <= 2027:
+        expected = a + timedelta(days=1)
+        while not is_session(expected):
+            expected += timedelta(days=1)
+        if b != expected:
+            raise ValueError('missing TOPIX trading date ' + expected.isoformat())
+
 
 def completed(now):
     d = now.date() if now.hour >= 16 else now.date() - timedelta(days=1)
-    while d.weekday() >= 5 or (d.month, d.day) in {(12,31),(1,1),(1,2),(1,3)}:
+    while not is_session(d):
         d -= timedelta(days=1)
     return d.isoformat()
 
@@ -158,6 +186,7 @@ def refresh(old, codes, now, read=source, pause=time.sleep, budget=600):
     if not sessions:
         return old
     for a,b in sessions:
+        check_interval(a,b)
         v = change(bench[a],bench[b])
         if not v or max(map(abs,v))>UNITS*.22:
             raise ValueError('index range')
