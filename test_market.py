@@ -63,3 +63,21 @@ class Market(unittest.TestCase):
         hist=run()
         with self.assertRaises(ValueError):
             run(hist,now=NOW.replace(day=31,hour=6),bad=CODES[:2])
+
+    def test_short_history_dates(self):
+        h='<table><tr><th>12/30</th><td>1,699.5</td><td>1,699.5</td><td>1,667.0</td><td>1,681.0</td></tr></table>'
+        self.assertFalse(parse_html(h,NEXT)[0])
+        self.assertEqual(parse_html(h,NEXT,True)[0][DAY],(1699.5,1681.0))
+        self.assertFalse(parse_html(h,'2027-10-01',True)[0])
+
+    def test_overlap_rejects_different_price_basis(self):
+        from market import acquire
+        def source(symbol,end,fallback=0):
+            bars={BASE:(100,100)}
+            if fallback==2:
+                bars={BASE:(50,50),DAY:(51,53)}
+            if fallback==1:
+                bars[DAY]=(102,106)
+            return bars,{}
+        bars,_=acquire('1234.T',DAY,{BASE,DAY},source)
+        self.assertEqual(bars[DAY][1],106)

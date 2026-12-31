@@ -1,4 +1,5 @@
 """Public security and benchmark changes. No accounts, alerts, raw bars or holdings."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import re
@@ -47,15 +48,24 @@ class Table(HTMLParser):
             self.row = None
 
 
-def parse_html(text, end):
+def parse_html(text, end, short_dates=False):
     table = Table()
     table.feed(text)
     out, actions = {}, {}
     for row in table.rows:
         dt = re.fullmatch(r'(20\d\d)[年/.-](\d{1,2})[月/.-](\d{1,2})日?', row[0].strip())
-        if not dt:
+        if dt:
+            d = date(*map(int, dt.groups())).isoformat()
+        elif short_dates and re.fullmatch(r'[0-9]{1,2}/[0-9]{1,2}',row[0].strip()):
+            # Date-only rows within a daily history, including the December-January boundary.
+            month,day=map(int,row[0].split('/'))
+            anchor=date.fromisoformat(end)
+            y=anchor.year-int((month,day)>(anchor.month,anchor.day))
+            d=date(y,month,day).isoformat()
+            if (anchor-date.fromisoformat(d)).days>60:
+                continue
+        else:
             continue
-        d = date(*map(int, dt.groups())).isoformat()
         if d > end or d < BASE:
             continue
         a = ' '.join(row[1:])
@@ -81,14 +91,18 @@ def source(symbol, end, fallback=False):
     code = symbol.split('.')[0]
     if not re.fullmatch(r'(?:[0-9]{3}[A-Z0-9]|998405)', code):
         raise ValueError('symbol')
-    url = ('https://minkabu.jp/stock/'+code+'/daily_bar' if fallback else
-           'https://finance.yahoo.co.jp/quote/'+symbol+'/history')
+    if fallback == 2:
+        url = 'https://s.kabutan.jp/stocks/'+code+'/historical_prices/daily/'
+    elif fallback:
+        url = 'https://minkabu.jp/stock/'+code+'/daily_bar'
+    else:
+        url = 'https://finance.yahoo.co.jp/quote/'+symbol+'/history'
     req = Request(url, headers={'Accept':'text/html', 'User-Agent':'DailyReturns/1.0'})
     with urlopen(req,timeout=7) as r:
         doc = r.read(2750000).decode('utf8','replace')
     if code not in doc or (symbol == INDEX and 'TOPIX' not in doc):
         raise ValueError('wrong security')
-    return parse_html(doc, end)
+    return parse_html(doc, end, short_dates=(fallback == 2))
 
 
 def change(before, bar, split=1):
@@ -106,9 +120,13 @@ def acquire(symbol, end, required, read=source):
         bars, splits = read(symbol,end)
     except Exception:
         bars, splits = {}, {}
-    if symbol != INDEX and not required.issubset(bars):
+    for provider in (2, 1):
+        if symbol==INDEX or required.issubset(bars):
+            break
         try:
-            more, events = read(symbol,end,True)
+            more, events = read(symbol,end,provider)
+            if not more or any(abs(bars[d][1]-more[d][1])>.001 for d in required & bars.keys() & more.keys()):
+                continue
             for d, bar in more.items():
                 if d not in bars:
                     bars[d] = bar
@@ -149,13 +167,20 @@ def refresh(old, codes, now, read=source, pause=time.sleep, budget=600):
     needed = {d for pair in sessions for d in pair}
     fresh = 0
     start = time.monotonic()
-    # Retry missing rows first, including on the next morning check.
-    for c in sorted(codes,key=lambda c: (c in lookup[sessions[-1][1]]['s'],c)):
-        if time.monotonic()-start >= budget:
-            break
-        pause(.65)
-        sym = c+('.N' if c=='9357' else '.T')
-        bars, splits = acquire(sym,end,needed,read)
+    # Keep requests bounded, limited to the codes in the public research universe.
+    def fetch_one(c):
+        if time.monotonic()-start>=budget:
+            return c,{},{}
+        pause(1.15)
+        sym=c+('.N' if c=='9357' else '.T')
+        bars,splits=acquire(sym,end,needed,read)
+        return c,bars,splits
+    order=sorted(codes,key=lambda c:(c in lookup[sessions[-1][1]]['s'],c))
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        observations=list(workers.map(fetch_one,order))
+    missing=[]
+    for c,bars,splits in observations:
+        verified=False
         for a,b in sessions:
             # Resume from the last verified quote after a halt or a missing day.
             # Leave the missing day itself blank. Do not infer an unconfirmed split.
@@ -166,6 +191,11 @@ def refresh(old, codes, now, read=source, pause=time.sleep, budget=600):
             vals = change(bars.get(ref),bars.get(b),f)
             dest = lookup[b]
             if vals is not None:
+                if c in dest['s'] and dest['s'][c]!=vals and dest.get('ref',{}).get(c,a)==ref:
+                    # Do not replace a verified observation with a conflicting fallback.
+                    if b==sessions[-1][1]:
+                        print('::warning::Recheck daily differences',c,b)
+                    continue
                 dest['s'][c] = vals
                 if ref!=a:
                     dest.setdefault('ref',{})[c]=ref
@@ -175,6 +205,11 @@ def refresh(old, codes, now, read=source, pause=time.sleep, budget=600):
                         del dest['ref']
                 if b==sessions[-1][1]:
                     fresh+=1
+                    verified=True
+        if not verified:
+            missing.append(c)
+    if missing:
+        print('::warning::No independent quote for',','.join(missing))
     print('Verified directly this run',sessions[-1][1],fresh,'/',len(codes))
     if fresh < .8*len(codes):
         raise ValueError('insufficient independent price checks')
